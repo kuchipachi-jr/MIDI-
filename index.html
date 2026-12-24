@@ -24,7 +24,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1113;--panel:#17191c;--roll:#191c1f;--rowb:#141619;--ink:#e8e6e0;--mute:#9a9b9c;--line:#2b2e32;--note:#3dbdaf;--sel:#b5f2ea;--ph:#ff6a4d;--btn:#1f2226;--on:#e8e6e0;--onink:#121416}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f1113;--panel:#17191c;--roll:#191c1f;--rowb:#141619;--ink:#e8e6e0;--mute:#9a9b9c;--line:#2b2e32;--note:#3dbdaf;--sel:#b5f2ea;--ph:#ff6a4d;--btn:#1f2226;--on:#e8e6e0;--onink:#121416}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button,select{font:inherit;color:inherit}
@@ -551,7 +551,7 @@ function loc(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e
 function selInRect(G){const x0=Math.min(G.x0,G.x1),x1=Math.max(G.x0,G.x1),y0=Math.min(G.y0,G.y1),y1=Math.max(G.y0,G.y1);
  selSet.clear();for(const n of curNotes()){const y=yOfP(n.p),x=xOf(n.s),w=nLen(n)*S.pxT;if(x<x1&&x+w>x0&&y<y1&&y+S.rowH>y0)selSet.add(n)}updOps()}
 cv.addEventListener('pointerdown',e=>{
- ensureAudio();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ fixScroll();ensureAudio();try{cv.setPointerCapture(e.pointerId)}catch(_){}
  const q=loc(e);P.set(e.pointerId,q);touching=true;closePop();
  if(P.size===2){if(G&&G.type==='move'&&G.moved){for(const[n,o]of G.orig)Object.assign(n,o);U.pop()}if(G&&G.type==='marq')G=null;G=null;startPinch();dirty();return}
  if(P.size>2)return;
@@ -892,6 +892,13 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.
  else if((e.key==='Delete'||e.key==='Backspace')&&selSet.size){pushUndo();S.notes=S.notes.filter(m=>!selSet.has(m));selSet.clear();updOps();save();dirty()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
+// iPhoneでは文字入力のキーボードを閉じたあと、画面がずれたまま残り、
+// 見た目と触った位置が食い違うことがある。ずれを見つけたら元に戻す。
+function fixScroll(){if(window.scrollX||window.scrollY)window.scrollTo(0,0)}
+document.addEventListener('focusout',()=>{setTimeout(fixScroll,50);setTimeout(()=>{fixScroll();resize()},350)});
+window.addEventListener('scroll',fixScroll,{passive:true});
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{fixScroll();resize()});visualViewport.addEventListener('scroll',fixScroll)}
+window.addEventListener('orientationchange',()=>setTimeout(()=>{fixScroll();resize()},300));
 
 setRows();syncPanel();updOps();readColors();resize();
 idbOpen().then(async d=>{DB=d;
