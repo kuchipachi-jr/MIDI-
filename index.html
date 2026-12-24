@@ -161,7 +161,7 @@ dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 1
   </div>
   <div class="sec"><h3>拍子</h3><div class="seg" id="segTs"></div></div>
   <div class="sec"><h3>マス目の細かさ</h3><div class="seg" id="segGrid"></div></div>
-  <div class="sec"><h3>1小節目の開始位置(原曲の秒数)</h3>
+  <div class="sec"><h3>1小節目の開始位置(原曲の秒数)</h3><p class="note" style="margin:0 0 8px">マイナスにすると、1小節目より後から原曲が始まります(曲の頭に打ち込みだけの部分を作れます)。</p>
    <div class="row"><span class="val" id="offV">0.000秒</span></div>
    <div class="row" style="margin-top:8px"><button class="b" data-off="-0.1">−0.1</button><button class="b" data-off="-0.01">−0.01</button><button class="b" data-off="0.01">+0.01</button><button class="b" data-off="0.1">+0.1</button></div>
    <div class="row" style="margin-top:8px"><button class="b" id="offHere">今の再生位置を1小節目にする</button></div>
@@ -381,7 +381,7 @@ function startAt(p){
  stopSrc();stopVoices();sched.clear();
  when0=ac.currentTime+.04;pos0=p;
  const b=buf?(curRate===1?buf:(sb&&sb.rate===curRate?sb.buffer:null)):null;
- if(b&&p<auDur){src=ac.createBufferSource();src.buffer=b;src.connect(gA);src.start(when0,p/curRate)}
+ if(b&&p<auDur){src=ac.createBufferSource();src.buffer=b;src.connect(gA);if(p<0)src.start(when0-p/curRate,0);else src.start(when0,p/curRate)}
  vPerf=0;clockTick();
 }
 async function play(){
@@ -389,11 +389,13 @@ async function play(){
  if(decoding&&!buf){toast('音源を準備中です');return}
  const r=S.speed/100;
  if(buf&&r!==1&&!(sb&&sb.rate===r)){starting=true;toast('ゆっくり再生の準備中…');const b=await prepare(r);starting=false;if(!b){toast('準備できませんでした');return}if(playing)return}
- if(buf&&p>=auDur-.05)p=0;
+ if(buf&&p>=auDur-.05)p=minPos();
  curRate=r;playing=true;startAt(p);setPlayIcon();requestAnimationFrame(loop);
 }
 function pause(){if(!playing)return;clockTick();S.pos=pos();playing=false;stopSrc();stopVoices();setPlayIcon();save();dirty()}
-function seek(sec){sec=Math.max(0,sec);if(auDur)sec=Math.min(sec,auDur);if(playing)startAt(sec);else S.pos=sec;dirty()}
+// 1小節目が原曲より前にあるときは、再生位置がマイナス(原曲が鳴る前)になる
+const minPos=()=>Math.min(0,S.offset);
+function seek(sec){sec=Math.max(minPos(),sec);if(auDur)sec=Math.min(sec,auDur);if(playing)startAt(sec);else S.pos=sec;dirty()}
 function setPlayIcon(){$('#icPlay').innerHTML=playing?'<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>':'<polygon points="6 3 20 12 6 21 6 3"/>';$('#bPlay').setAttribute('aria-label',playing?'一時停止':'再生')}
 function endSec(){let e=0;for(const n of S.notes)e=Math.max(e,t2s(n.s+n.l));return e}
 function audible(){const solo=S.tracks.some(t=>t.solo);const m=new Map();for(const t of S.tracks)m.set(t.id,solo?t.solo:!t.mute);return m}
@@ -555,7 +557,7 @@ cv.addEventListener('pointermove',e=>{
   if(G.n.p!==before)preview(G.n.p)}
  else if(G.type==='move'&&G.resize){const o=G.orig.get(G.n);const dL=snapR(o.s+o.l+dx/S.pxT)-(o.s+o.l);
   for(const m of G.set){const om=G.orig.get(m);let l=Math.max(S.grid,om.l+dL);const nx=nextSame(m);if(nx<Infinity)l=Math.min(l,nx-m.s);m.l=Math.max(1,l)}}
- else if(G.type==='wave'){S.offset=Math.max(0,Math.round((G.off0-dx/S.pxT*spt())*1000)/1000)}
+ else if(G.type==='wave'){S.offset=offClamp(Math.round((G.off0-dx/S.pxT*spt())*1000)/1000)}
  dirty();
 });
 function endPtr(e){
@@ -760,10 +762,11 @@ function setGrid(v){S.grid=v;S.lastLen=v;syncPanel();save();dirty()}
 function setSpeed(v){S.speed=v;syncPanel();save();const r=v/100;
  const sw=()=>{if(!playing||S.speed!==v)return;clockTick();const p=pos();curRate=r;startAt(p)};
  if(!buf||r===1||(sb&&sb.rate===r))sw();else{if(playing)toast('速度を切り替える準備中…');prepare(r).then(b=>{if(b)sw()})}}
-function setOffset(v){pushUndo();S.offset=Math.max(0,Math.round(v*1000)/1000);S.st=clampSt(S.st);syncPanel();save();dirty()}
+function offClamp(v){return clamp(v,-60,Math.max(60,auDur||0))}
+function setOffset(v){pushUndo();S.offset=offClamp(Math.round(v*1000)/1000);S.st=clampSt(S.st);syncPanel();save();dirty()}
 
 $('#bPlay').onclick=()=>playing?pause():play();
-$('#bHome').onclick=()=>{seek(0);S.st=clampSt(Math.min(0,-S.offset/spt()));dirty()};
+$('#bHome').onclick=()=>{seek(minPos());S.st=clampSt(Math.min(0,-S.offset/spt()));dirty()};
 $('#bSpeed').onclick=()=>{const i=SPEEDS.indexOf(S.speed);setSpeed(SPEEDS[(i+1)%SPEEDS.length]||100);toast('再生速度 '+S.speed+'%')};
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 $('#bGrid').onclick=()=>{const i=GRIDS.findIndex(x=>x[0]===S.grid);setGrid(GRIDS[(i+1)%GRIDS.length][0]);toast('マス目 '+GRIDS.find(x=>x[0]===S.grid)[1])};
