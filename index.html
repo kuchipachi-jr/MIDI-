@@ -34,7 +34,7 @@ button,select{font:inherit;color:inherit}
 <body>
 <style>
 #app{position:fixed;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#bar{display:grid;grid-template-columns:repeat(2,48px);grid-auto-rows:48px;gap:6px;padding:8px;align-content:center;background:var(--bg)}
+#bar{display:grid;grid-template-columns:repeat(2,44px);grid-auto-rows:44px;gap:5px;padding:8px;align-content:center;background:var(--bg)}
 #stage{position:relative;overflow:hidden;background:var(--roll);border-left:1px solid var(--line)}
 #roll{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .b{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--btn);border-radius:10px;padding:0;cursor:pointer;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -48,7 +48,7 @@ button,select{font:inherit;color:inherit}
 @media (orientation:portrait){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  #stage{border-left:0;border-bottom:1px solid var(--line);grid-row:1}
- #bar{grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:46px;padding:8px 10px}
+ #bar{grid-row:2;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:44px;padding:8px 10px}
 }
 </style>
 <div id="app">
@@ -56,6 +56,7 @@ button,select{font:inherit;color:inherit}
   <button class="b" id="bPlay" aria-label="再生"><svg class="i" viewBox="0 0 24 24"><g id="icPlay"><polygon points="6 3 20 12 6 21 6 3"/></g></svg></button>
   <button class="b" id="bHome" aria-label="先頭へ"><svg class="i" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg></button>
   <button class="b" id="bSpeed" aria-label="再生速度">100%</button>
+  <button class="b" id="bMetro" aria-label="メトロノーム" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M9.6 3h4.8l4.6 18H5z"/><path d="m12 16 5-9"/><path d="M6.6 16h10.8"/></svg></button>
   <button class="b" id="bGrid" aria-label="マス目の細かさ">1/16</button>
   <button class="b" id="bUndo" aria-label="元に戻す"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button>
   <button class="b" id="bRedo" aria-label="やり直し"><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg></button>
@@ -63,6 +64,7 @@ button,select{font:inherit;color:inherit}
   <button class="b" id="bTrack" aria-label="トラック"><span class="sw" id="trSw"></span><span id="trNo">1</span></button>
   <button class="b" id="bWave" aria-label="波形を表示" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"/></svg></button>
   <button class="b" id="bLoad" aria-label="原曲の音源を読み込む"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+  <button class="b" id="bProj" aria-label="プロジェクト"><svg class="i" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></button>
   <button class="b" id="bExport" aria-label="MIDIを書き出す"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
   <button class="b" id="bSet" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></button>
  </nav>
@@ -84,7 +86,7 @@ button,select{font:inherit;color:inherit}
  </main>
 </div>
 <input type="file" id="file" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
-<input type="file" id="mfile" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+<input type="file" id="mfile" accept=".json,.mid,.midi,application/json,audio/midi,audio/x-midi" hidden>
 
 <style>
 #chip{position:absolute;top:38px;right:10px;left:56px;max-width:420px;margin-left:auto;display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
@@ -141,18 +143,27 @@ dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 1
   <div id="tEdit"></div>
  </section>
 </div>
+<div class="sheet" id="sheetProj" aria-hidden="true">
+ <div class="scrim"></div>
+ <section class="pane" role="dialog" aria-label="プロジェクト">
+  <div class="hd"><h2>プロジェクト</h2><button class="b" data-close aria-label="閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="sec" style="border-top:0;padding-top:4px"><h3>開いているプロジェクトの名前(書き出すファイル名にもなります)</h3><input type="text" id="title" maxlength="60" autocomplete="off">
+   <div class="row" style="margin-top:10px"><button class="b" id="pSaveFile"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>ファイルに保存(音源込み)</button></div></div>
+  <div class="sec"><div class="row"><button class="b" id="pNew"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>新しいプロジェクト</button><button class="b" id="pOpenFile"><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>ファイルから開く</button></div>
+   <p class="note">「ファイルから開く」では、保存したプロジェクトファイル(.json)かMIDIファイル(.mid)を、新しいプロジェクトとして開きます。</p></div>
+  <div class="sec"><h3>保存されているプロジェクト</h3><ul class="tl" id="pList"></ul>
+   <p class="note" id="pNote">プロジェクトと音源は、この端末のブラウザの中に自動で保存されます。Safariは長い間開かないとデータを消すことがあるので、大事な曲は「ファイルに保存」で残しておいてください。</p></div>
+ </section>
+</div>
 <div class="sheet" id="sheetSet" aria-hidden="true">
  <div class="scrim"></div>
  <section class="pane" role="dialog" aria-label="設定">
   <div class="hd"><h2>設定</h2><button class="b" data-close aria-label="閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-  <div class="sec"><h3>曲名(書き出すファイル名)</h3><input type="text" id="title" maxlength="60" autocomplete="off"></div>
   <div class="sec"><h3>原曲の音源</h3>
    <div class="row"><button class="b" id="bLoad2"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>ファイルを選ぶ</button><span id="aName" class="note" style="margin:0">未読み込み</span></div>
   </div>
-  <div class="sec"><h3>MIDIファイル</h3>
-   <div class="row"><button class="b" id="bImport"><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg>MIDIを読み込んで編集する</button></div>
-   <p class="note">読み込むと今の打ち込みと入れ替わります(元に戻すボタンで戻せます)。</p>
-   <div class="lab" style="margin-top:12px"><span>書き出しにミュート中のトラックを</span></div>
+  <div class="sec"><h3>MIDIの書き出し</h3>
+   <div class="lab"><span>ミュート中のトラックを</span></div>
    <div class="seg" id="segExp" style="margin-top:6px"></div>
   </div>
   <div class="sec"><h3>テンポ</h3>
@@ -170,16 +181,13 @@ dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 1
    <div class="lab"><span>速度(音程はそのまま)</span><b id="spV">100%</b></div><input type="range" id="sp" min="50" max="100" step="5">
    <div class="lab"><span>原曲の音量</span><b id="vaV"></b></div><input type="range" id="va" min="0" max="100">
    <div class="lab"><span>打ち込み全体の音量</span><b id="vsV"></b></div><input type="range" id="vs" min="0" max="100">
+   <div class="lab"><span>メトロノームの音量</span><b id="vmV"></b></div><input type="range" id="vm" min="0" max="100">
    <div class="lab" style="margin-top:10px"><span>再生中の自動スクロール</span></div>
    <div class="seg" id="segFollow" style="margin-top:6px"></div>
    <p class="note">iPhoneで音が出ないときは、本体の消音スイッチ(マナーモード)を切ってください。</p>
   </div>
   <div class="sec"><h3>操作</h3>
    <dl><dt>置く</dt><dd>空いているマスをタップ</dd><dt>移動</dt><dd>音符をドラッグ</dd><dt>長さ</dt><dd>音符の右端をドラッグ</dd><dt>削除</dt><dd>音符をダブルタップ</dd><dt>スクロール</dt><dd>空いている所をドラッグ</dd><dt>拡大縮小</dt><dd>2本指でピンチ(横方向=時間、縦方向=音の高さ)</dd><dt>再生位置</dt><dd>上の小節番号の帯をタップ</dd><dt>タイミング合わせ</dt><dd>波形の帯を左右にドラッグ</dd><dt>まとめて選ぶ</dt><dd>選択モードで空いている所をドラッグして囲む。音符をタップで追加/解除。2本指で画面を動かす</dd></dl>
-  </div>
-  <div class="sec"><h3>新しい曲</h3>
-   <div class="row"><button class="b" id="bNew">打ち込みを全部消して新しく始める</button></div>
-   <p class="note">作業内容はこのブラウザに自動保存されます。音源ファイルは保存されないので、開き直したら選び直してください。</p>
   </div>
  </section>
 </div>
@@ -204,15 +212,35 @@ const DRUM_ALL=[];for(let p=81;p>=35;p--)DRUM_ALL.push(p);
 const DLEN=120;
 
 const newTrack=(id,o)=>Object.assign({id,name:'トラック '+id,prog:0,drum:false,drumAll:false,vol:80,mute:false,solo:false,hidden:false,color:COLORS[(id-1)%COLORS.length]},o||{});
-let S={tracks:[newTrack(1)],cur:1,tid:1,notes:[],bpm:120,ts:'4/4',grid:120,offset:0,speed:100,volA:80,volS:70,follow:true,title:'melody',audioName:'',nid:1,st:0,sy:-1,pxT:.25,rowH:24,lastLen:120,pos:0,wave:true,expMuted:true};
+// プロジェクトごとに持つ値(それ以外は端末全体の設定)
+const PF=['tracks','cur','tid','notes','nid','bpm','ts','grid','offset','title','audioName','pos','st','sy','lastLen'];
+const projDefaults=()=>({tracks:[newTrack(1)],cur:1,tid:1,notes:[],nid:1,bpm:120,ts:'4/4',grid:120,offset:0,title:'新しい曲',audioName:'',pos:0,st:0,sy:-1,lastLen:120});
+let S=Object.assign(projDefaults(),{title:'melody',speed:100,volA:80,volS:70,follow:true,pxT:.25,rowH:24,wave:true,expMuted:true,metro:false,metroVol:70,pid:''});
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&Array.isArray(j.notes))S=Object.assign(S,j)}catch(e){}
-// 旧バージョン(1トラック)のデータを移す
-if(!Array.isArray(S.tracks)||!S.tracks.length){S.tracks=[newTrack(1)];S.tid=1;S.cur=1}
-S.tracks=S.tracks.map(t=>newTrack(t.id,t));
-for(const n of S.notes){if(!n.tr||!S.tracks.some(t=>t.id===n.tr))n.tr=S.tracks[0].id;if(!n.v)n.v=100;if(!n.id)n.id=S.nid++}
-if(!S.tracks.some(t=>t.id===S.cur))S.cur=S.tracks[0].id;
-delete S.loop;delete S.A;delete S.B;
-let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{const o=Object.assign({},S);o.pos=playing?pos():S.pos;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}},400)};
+function migrate(){
+ if(!Array.isArray(S.tracks)||!S.tracks.length){S.tracks=[newTrack(1)];S.tid=1;S.cur=1}
+ S.tracks=S.tracks.map(t=>newTrack(t.id,t));
+ if(!Array.isArray(S.notes))S.notes=[];
+ for(const n of S.notes){if(!n.tr||!S.tracks.some(t=>t.id===n.tr))n.tr=S.tracks[0].id;if(!n.v)n.v=100;if(!n.id)n.id=S.nid++}
+ if(!S.tracks.some(t=>t.id===S.cur))S.cur=S.tracks[0].id;
+ delete S.loop;delete S.A;delete S.B;
+}
+migrate();
+let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{const o=Object.assign({},S);o.pos=playing?pos():S.pos;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}},400);saveDB()};
+
+/* ---------- プロジェクトの保存先(IndexedDB) ---------- */
+let DB=null,dbT=0;
+const idbOpen=()=>new Promise(ok=>{try{const r=indexedDB.open('midi-maker',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('projects'))d.createObjectStore('projects',{keyPath:'id'});if(!d.objectStoreNames.contains('audio'))d.createObjectStore('audio')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});
+function dbq(store,mode,fn){return new Promise((ok,ng)=>{if(!DB){ng(new Error('nodb'));return}try{const t=DB.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ng(t.error)}catch(e){ng(e)}})}
+const dbGet=(st,k)=>dbq(st,'readonly',o=>o.get(k));
+const dbPut=(st,v,k)=>dbq(st,'readwrite',o=>k===undefined?o.put(v):o.put(v,k));
+const dbDel=(st,k)=>dbq(st,'readwrite',o=>o.delete(k));
+const dbAll=st=>dbq(st,'readonly',o=>o.getAll());
+const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function projData(){const o={};for(const k of PF)o[k]=S[k];o.pos=playing?pos():S.pos;return JSON.parse(JSON.stringify(o))}
+function saveDB(){if(!DB||!S.pid)return;clearTimeout(dbT);dbT=setTimeout(flushDB,700)}
+function flushDB(){clearTimeout(dbT);if(!DB||!S.pid)return Promise.resolve();
+ return dbPut('projects',{id:S.pid,name:S.title||'無題',updated:Date.now(),tracks:S.tracks.length,notes:S.notes.length,audioName:S.audioName,data:projData()}).catch(()=>{})}
 
 /* ---------- util ---------- */
 const spt=()=>60/(S.bpm*PPQ);
@@ -287,16 +315,19 @@ function prepare(r){
 const voices=new Set();
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ensureAudio(){
- if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C({latencyHint:'interactive'});gS=ac.createGain();gA=ac.createGain();gS.connect(ac.destination);gA.connect(ac.destination);applyVol()}
+ if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C({latencyHint:'interactive'});gS=ac.createGain();gA=ac.createGain();gS.connect(ac.destination);gA.connect(ac.destination);gM=ac.createGain();gM.connect(ac.destination);applyVol()}
  if(ac.state!=='running')ac.resume().catch(()=>{});
 }
-function applyVol(){if(gA){gA.gain.value=(S.volA/100)**1.5;gS.gain.value=(S.volS/100)**1.5}}
+let gM=null;
+function applyVol(){if(gA){gA.gain.value=(S.volA/100)**1.5;gS.gain.value=(S.volS/100)**1.5;gM.gain.value=(S.metroVol/100)**1.5}}
+function click(t,acc){const o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=acc?1760:1180;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(acc?.9:.6,t+.002);e.gain.exponentialRampToValueAtTime(.0005,t+.06);o.connect(e);e.connect(gM);o.start(t);o.stop(t+.07);keep(o)}
 
-function loadFile(f){
- if(!f)return;ensureAudio();if(playing)pause();
+function loadFile(f,stored){
+ if(!f)return;ensureAudio();if(playing)pause();const pid=S.pid;
  const lid=++loadId;buf=null;sb=null;prep=null;auDur=0;peaks=new Float32Array(0);decoding=true;
  S.audioName=f.name;save();$('#aName').textContent=f.name+'(準備中)';$('#chip').hidden=true;toast('音源を準備中…');dirty();
- f.arrayBuffer().then(b=>new Promise((ok,ng)=>{const r=ac.decodeAudioData(b,ok,ng);if(r&&r.catch)r.catch(ng)})).then(ab=>{
+ const b0=f.arrayBuffer().then(b=>b.slice(0));
+ b0.then(b=>b.slice(0)).then(b=>new Promise((ok,ng)=>{const r=ac.decodeAudioData(b,ok,ng);if(r&&r.catch)r.catch(ng)})).then(ab=>{
   if(lid!==loadId)return;
   const n=ab.length,nc=Math.min(2,ab.numberOfChannels),m=ac.createBuffer(1,n,ab.sampleRate),d=m.getChannelData(0);
   for(let c=0;c<nc;c++){const s=ab.getChannelData(c);for(let i=0;i<n;i++)d[i]+=s[i]/nc}
@@ -307,7 +338,8 @@ function loadFile(f){
   const w=worker();if(w)w.postMessage({type:'src',data:d.slice()});
   if(S.speed!==100)prepare(S.speed/100);
   $('#aName').textContent=f.name;dirty();
-  toast(S.wave?'読み込みました。波形の帯を左右にドラッグするとタイミングを合わせられます':'音源を読み込みました');
+  if(!stored&&DB&&pid)b0.then(data=>dbPut('audio',{name:f.name,type:f.type||'',data},pid)).then(()=>flushDB()).catch(()=>toast('音源をプロジェクトに保存できませんでした(容量不足の可能性)'));
+  toast(stored?'保存していた音源「'+f.name+'」を読み込みました':S.wave?'読み込みました。波形の帯を左右にドラッグするとタイミングを合わせられます':'音源を読み込みました');
  }).catch(()=>{if(lid!==loadId)return;decoding=false;$('#aName').textContent='未読み込み';toast('この音源は読み込めませんでした')});
 }
 
@@ -402,10 +434,12 @@ function audible(){const solo=S.tracks.some(t=>t.solo);const m=new Map();for(con
 function loop(){
  if(!playing)return;
  clockTick();let p=pos();
- if(buf?p>=auDur:p>endSec()+1.5){pause();S.pos=buf?auDur:0;dirty();return}
+ if(buf?p>=auDur:(p>endSec()+1.5&&!S.metro)){pause();S.pos=buf?auDur:0;dirty();return}
  const r=curRate,lim=p+.3*r,au=audible();
  for(const n of S.notes){if(sched.has(n.id))continue;const st=t2s(n.s);if(st>=pos0-.001&&st<lim){sched.add(n.id);if(!au.get(n.tr))continue;
   const tr=trk(n.tr);sound(tr,n.p,Math.max(ac.currentTime,when0+(st-pos0)/r),n.l*spt()/r,n.v)}}
+ // メトロノーム(1小節目から。小節の頭だけ高い音)
+ const bt=beatT(),br=barT();for(let i=Math.max(0,Math.ceil(s2t(Math.max(p,pos0))/bt-1e-6));t2s(i*bt)<lim;i++){const k='m'+i;if(sched.has(k))continue;sched.add(k);const st=t2s(i*bt);if(st<pos0-.001||!S.metro)continue;click(Math.max(ac.currentTime,when0+(st-pos0)/r),Math.abs((i*bt)%br)<1e-6)}
  if(S.follow&&!touching){const tk=s2t(p),vw=(cw-KW)/S.pxT,x=(tk-S.st)/vw;if(x>.85||x<0)S.st=clampSt(tk-vw*.12)}
  draw();requestAnimationFrame(loop);
 }
@@ -683,6 +717,11 @@ function zip(name,data){
 }
 let DL;const inClaude=!!(window.claude&&typeof window.claude.use==='function');
 if(inClaude)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{DL=null});
+const fname=()=>(S.title||'melody').replace(/[\\/:*?"<>|#&'%]/g,'').trim()||'melody';
+async function saveJson(name,txt){
+ if(DL){try{await DL.save({filename:name,data:txt});return true}catch(err){if(err&&err.code!=='declined')toast('保存できませんでした('+(err.code||'不明')+')');return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
+}
 async function exportMidi(){
  if(!S.notes.length){toast('音符がまだありません');return}
  const bytes=buildMidi(),base=(S.title||'melody').replace(/[\\/:*?"<>|#&'%]/g,'').trim()||'melody';
@@ -720,7 +759,7 @@ function parseMidi(ab){
  return{tempo,tsig,sc:PPQ/div,tracks:out,progs};
 }
 function importMidi(f){
- f.arrayBuffer().then(ab=>{
+ f.arrayBuffer().then(async ab=>{
   const m=parseMidi(ab);const nt=[],nn=[];let id=0,over=0;
   for(const tr of m.tracks){const byC=new Map();for(const n of tr.notes){if(!byC.has(n.c))byC.set(n.c,[]);byC.get(n.c).push(n)}
    for(const[c,ns]of byC){if(nt.length>=16){over++;continue}id++;const multi=byC.size>1;
@@ -728,13 +767,11 @@ function importMidi(f){
     nt.push(newTrack(id,{name:(tr.name||('トラック '+id))+(multi?' (ch'+(c+1)+')':''),prog:pr,drum:c===9,color:COLORS[(id-1)%COLORS.length]}));
     for(const n of ns){const s=Math.round(n.s*m.sc);nn.push({tr:id,p:n.p,s,l:Math.max(1,Math.round(n.e*m.sc)-s),v:n.v})}}}
   if(!nt.length){toast('音符が入っていないMIDIです');return}
-  if(playing)pause();pushUndo();
-  S.tracks=nt;S.tid=id;S.cur=nt[0].id;S.nid=1;S.notes=nn.map(n=>Object.assign(n,{id:S.nid++}));
-  for(const t of nt)if(t.drum&&S.notes.some(n=>n.tr===t.id&&!DRUM_MAIN.includes(n.p)))t.drumAll=true;
-  if(m.tempo)S.bpm=Math.round(60000000/m.tempo*10)/10;if(m.tsig&&TSS[m.tsig])S.ts=m.tsig;
-  S.title=f.name.replace(/\.(mid|midi)$/i,'');S.pos=0;S.st=clampSt(Math.min(0,-S.offset/spt()));
-  tGain.forEach(g=>{try{g.disconnect()}catch(e){}});tGain.clear();syncTrackGains();
-  setCur(S.cur);syncPanel();renderTracks();closeSheets();
+  let nid=1;const notes=nn.map(n=>Object.assign(n,{id:nid++}));
+  for(const t of nt)if(t.drum&&notes.some(n=>n.tr===t.id&&!DRUM_MAIN.includes(n.p)))t.drumAll=true;
+  const d={tracks:nt,tid:id,cur:nt[0].id,nid,notes,title:f.name.replace(/\.(mid|midi)$/i,'')};
+  if(m.tempo)d.bpm=Math.round(60000000/m.tempo*10)/10;if(m.tsig&&TSS[m.tsig])d.ts=m.tsig;
+  await createProject(d,null);closeSheets();
   toast(nt.length+'トラックを読み込みました'+(over?'(16を超えた分は省略)':'')+(m.tsig&&!TSS[m.tsig]?'。拍子'+m.tsig+'は未対応のため4/4で表示':''));
  }).catch(()=>toast('このMIDIファイルは読み込めませんでした'));
 }
@@ -742,7 +779,7 @@ function importMidi(f){
 /* ---------- UI ---------- */
 function updBtns(){
  $('#bUndo').disabled=!U.length;$('#bRedo').disabled=!R.length;
- $('#bWave').setAttribute('aria-pressed',String(!!S.wave));
+ $('#bWave').setAttribute('aria-pressed',String(!!S.wave));$('#bMetro').setAttribute('aria-pressed',String(!!S.metro));
  $('#bSpeed').textContent=S.speed+'%';
  $('#bGrid').textContent=(GRIDS.find(x=>x[0]===S.grid)||[0,'?'])[1];
  const t=curT(),i=S.tracks.indexOf(t);$('#trSw').style.background=t.color;$('#trNo').textContent=String(i+1);$('#bTrack').setAttribute('aria-label','トラック: '+t.name);
@@ -750,7 +787,7 @@ function updBtns(){
 function seg(el,items,cur,fn){el.innerHTML=items.map(([v,l])=>`<button aria-pressed="${v===cur}" data-v="${v}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
 function syncPanel(){
  $('#title').value=S.title;$('#bpm').value=S.bpm;$('#offV').textContent=S.offset.toFixed(3)+'秒';
- $('#sp').value=S.speed;$('#spV').textContent=S.speed+'%';$('#va').value=S.volA;$('#vaV').textContent=S.volA;$('#vs').value=S.volS;$('#vsV').textContent=S.volS;
+ $('#sp').value=S.speed;$('#spV').textContent=S.speed+'%';$('#va').value=S.volA;$('#vaV').textContent=S.volA;$('#vs').value=S.volS;$('#vsV').textContent=S.volS;$('#vm').value=S.metroVol;$('#vmV').textContent=S.metroVol;
  $('#aName').textContent=buf?S.audioName:decoding?S.audioName+'(準備中)':(S.audioName?'未読み込み(前回: '+S.audioName+')':'未読み込み');
  seg($('#segTs'),Object.keys(TSS).map(k=>[k,k]),S.ts,v=>{pushUndo();S.ts=v;syncPanel();save();dirty()});
  seg($('#segGrid'),GRIDS.map(([v,l])=>[String(v),l]),String(S.grid),v=>{setGrid(+v)});
@@ -774,17 +811,18 @@ $('#bSel').onclick=()=>setSelMode(!selMode);
 const pick=()=>{ensureAudio();$('#file').value='';$('#file').click()};
 $('#bLoad').onclick=pick;$('#bLoad2').onclick=pick;$('#chipBtn').onclick=pick;
 $('#file').onchange=e=>loadFile(e.target.files[0]);
-$('#bImport').onclick=()=>{$('#mfile').value='';$('#mfile').click()};
-$('#mfile').onchange=e=>{const f=e.target.files[0];if(f)importMidi(f)};
+$('#pOpenFile').onclick=()=>{$('#mfile').value='';$('#mfile').click()};
+$('#mfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(/\.json$/i.test(f.name)||f.type==='application/json')importProject(f);else importMidi(f)};
 $('#bExport').onclick=exportMidi;
 $('#bWave').onclick=()=>{S.wave=!S.wave;updBtns();save();dirty();
  if(S.wave)toast(!buf&&!decoding?'音源を読み込むと波形が表示されます':decoding?'波形を作成中です…':peaks.length?'波形の帯を左右にドラッグしてタイミングを合わせます':'波形を作れませんでした')};
 function openSheet(id){closePop();const s=$('#'+id);s.classList.add('on');s.setAttribute('aria-hidden','false')}
-function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('on');s.setAttribute('aria-hidden','true')});newArm=false;$('#bNew').classList.remove('warn');$('#bNew').textContent='打ち込みを全部消して新しく始める'}
+function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('on');s.setAttribute('aria-hidden','true')});delArm=''}
 document.querySelectorAll('[data-close],.scrim').forEach(b=>b.onclick=closeSheets);
 $('#bSet').onclick=()=>{syncPanel();openSheet('sheetSet')};
 $('#bTrack').onclick=()=>{editId=0;renderTracks();openSheet('sheetTrk')};
 $('#title').oninput=e=>{S.title=e.target.value;save()};
+$('#title').onchange=()=>{flushDB().then(renderProjects)};
 $('#bpm').onchange=e=>{const v=parseFloat(e.target.value);if(v>=20&&v<=300){pushUndo();S.bpm=Math.round(v*10)/10;save();dirty()}syncPanel()};
 let taps=[];$('#tap').onpointerdown=e=>{e.preventDefault();const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>9)taps.shift();
  const b=$('#tap');if(taps.length>=4){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1),v=Math.round(600000/iv)/10;if(v>=20&&v<=300){if(taps.length===4)pushUndo();S.bpm=v;$('#bpm').value=v;save();dirty()}b.textContent=v+''}else b.textContent='あと'+(4-taps.length)+'回'};
@@ -793,16 +831,74 @@ $('#offHere').onclick=()=>{setOffset(pos());toast('1小節目の位置を '+S.of
 $('#sp').oninput=e=>{$('#spV').textContent=e.target.value+'%'};$('#sp').onchange=e=>setSpeed(+e.target.value);
 $('#va').oninput=e=>{S.volA=+e.target.value;$('#vaV').textContent=S.volA;applyVol();save()};
 $('#vs').oninput=e=>{S.volS=+e.target.value;$('#vsV').textContent=S.volS;applyVol();save()};
-let newArm=false;$('#bNew').onclick=()=>{const b=$('#bNew');if(!newArm){newArm=true;b.classList.add('warn');b.textContent='もう一度押すと消去します';return}
- pushUndo();if(playing)pause();S.tracks=[newTrack(1)];S.tid=1;S.cur=1;S.notes=[];S.pos=0;S.st=0;S.title='melody';selSet.clear();setCur(1);closeSheets();syncPanel();save();dirty();toast('新しい曲を始めました')};
+$('#vm').oninput=e=>{S.metroVol=+e.target.value;$('#vmV').textContent=S.metroVol;applyVol();save()};
+$('#bMetro').onclick=()=>{ensureAudio();S.metro=!S.metro;updBtns();save();toast(S.metro?'メトロノーム: オン':'メトロノーム: オフ')};
+/* ---------- プロジェクト ---------- */
+function resetAudio(){loadId++;stopSrc();buf=null;sb=null;prep=null;auDur=0;peaks=new Float32Array(0);decoding=false;$('#chip').hidden=true}
+function applyProject(id,data){
+ Object.assign(S,projDefaults(),data);S.pid=id;migrate();
+ U.length=0;R.length=0;selSet.clear();closePop();resetAudio();
+ tGain.forEach(g=>{try{g.disconnect()}catch(e){}});tGain.clear();syncTrackGains();
+ setRows();if(S.sy<0)focusTrack();S.sy=clampSy(S.sy);S.st=clampSt(S.st);
+ syncPanel();updOps();save();dirty();restoreAudio();
+}
+async function restoreAudio(){const id=S.pid;let a=null;try{a=DB?await dbGet('audio',id):null}catch(e){}
+ if(S.pid!==id)return;
+ if(a&&a.data)loadFile({name:a.name,type:a.type,arrayBuffer:()=>Promise.resolve(a.data)},true);
+ else if(S.audioName){$('#chipTx').textContent='音源「'+S.audioName+'」を読み込んでください';$('#chip').hidden=false}}
+async function openProject(id){if(id===S.pid){closeSheets();return}
+ if(playing)pause();await flushDB();const rec=await dbGet('projects',id).catch(()=>null);
+ if(!rec){toast('開けませんでした');return}applyProject(id,rec.data);closeSheets();toast('「'+rec.name+'」を開きました')}
+async function createProject(data,audio){
+ if(playing)pause();await flushDB();const id=newPid();
+ if(audio&&DB)await dbPut('audio',audio,id).catch(()=>toast('音源を保存できませんでした(容量不足の可能性)'));
+ applyProject(id,Object.assign(projDefaults(),data||{}));await flushDB();renderProjects();
+}
+let delArm='';
+async function renderProjects(){
+ const ul=$('#pList');
+ if(!DB){ul.innerHTML='';$('#pNote').textContent='このブラウザではプロジェクトの一覧を保存できません。今の曲だけが自動保存されます。「ファイルに保存」でバックアップしてください。';return}
+ await flushDB();let list=[];try{list=await dbAll('projects')}catch(e){}
+ list.sort((a,b)=>b.updated-a.updated);
+ const dt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+ ul.innerHTML=list.map(p=>`<li class="tr${p.id===S.pid?' cur':''}" data-id="${esc(p.id)}">
+  <button class="nm" data-act="open"><span style="min-width:0"><span>${esc(p.name||'無題')}</span><small>${dt(p.updated)}・${p.tracks}トラック・音符${p.notes}${p.audioName?'・音源あり':''}${p.id===S.pid?'・開いています':''}</small></span></button>
+  <button class="b" data-act="dup" aria-label="複製"><svg class="i" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+  <button class="b${delArm===p.id?' warn':''}" data-act="del" aria-label="${delArm===p.id?'もう一度押すと削除':'削除'}"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button></li>`).join('');
+}
+$('#pList').onclick=async e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('.tr').dataset.id,a=b.dataset.act;
+ if(a==='open'){delArm='';openProject(id);return}
+ if(a==='dup'){delArm='';await flushDB();const r=await dbGet('projects',id).catch(()=>null);if(!r)return;const nid=newPid(),au=await dbGet('audio',id).catch(()=>null);
+  if(au)await dbPut('audio',au,nid).catch(()=>{});await dbPut('projects',Object.assign({},r,{id:nid,name:(r.name||'無題')+' のコピー',updated:Date.now(),data:Object.assign({},r.data,{title:(r.name||'無題')+' のコピー'})})).catch(()=>{});
+  renderProjects();toast('複製しました');return}
+ if(a==='del'){if(delArm!==id){delArm=id;renderProjects();toast('もう一度押すと削除します');return}
+  delArm='';await dbDel('projects',id).catch(()=>{});await dbDel('audio',id).catch(()=>{});
+  if(id===S.pid){const list=(await dbAll('projects').catch(()=>[])).sort((x,y)=>y.updated-x.updated);
+   if(list.length)applyProject(list[0].id,list[0].data);else{S.pid='';await createProject(null,null)}}
+  renderProjects();toast('削除しました')}};
+$('#bProj').onclick=()=>{if(playing)pause();delArm='';$('#title').value=S.title;renderProjects();openSheet('sheetProj')};
+$('#pNew').onclick=async()=>{await createProject(null,null);closeSheets();toast('新しいプロジェクトを作りました')};
+function b64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function unb64(t){const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+$('#pSaveFile').onclick=async()=>{await flushDB();let audio=null;try{const a=DB?await dbGet('audio',S.pid):null;if(a&&a.data)audio={name:a.name,type:a.type,b64:b64(a.data)}}catch(e){}
+ const txt=JSON.stringify({app:'midi-maker',version:1,name:S.title,saved:new Date().toISOString(),data:projData(),audio});
+ if(await saveJson(fname()+'.json',txt))toast(audio?'プロジェクトを保存しました(音源込み)':'プロジェクトを保存しました(音源なし)')};
+function importProject(f){f.text().then(async t=>{const o=JSON.parse(t);if(!o||o.app!=='midi-maker'||!o.data)throw 0;
+  const audio=o.audio&&o.audio.b64?{name:o.audio.name,type:o.audio.type||'',data:unb64(o.audio.b64)}:null;
+  await createProject(Object.assign({},o.data,{title:o.name||o.data.title||'無題'}),audio);closeSheets();toast('「'+(o.name||'無題')+'」を開きました')})
+ .catch(()=>toast('このファイルは開けませんでした'))}
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.code==='Space'){e.preventDefault();playing?pause():play()}
  else if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();e.shiftKey?redo():undo()}
  else if((e.key==='Delete'||e.key==='Backspace')&&selSet.size){pushUndo();S.notes=S.notes.filter(m=>!selSet.has(m));selSet.clear();updOps();save();dirty()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
-if(S.audioName){$('#chipTx').textContent='前回の音源「'+S.audioName+'」を読み込んでください';$('#chip').hidden=false}
 setRows();syncPanel();updOps();readColors();resize();
+idbOpen().then(async d=>{DB=d;
+ if(DB){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+  if(!S.pid){S.pid=newPid();if(S.title==='melody'&&!S.notes.length)S.title='新しい曲'}
+  await flushDB();save()}
+ restoreAudio()});
 }
 </script>
 </body>
